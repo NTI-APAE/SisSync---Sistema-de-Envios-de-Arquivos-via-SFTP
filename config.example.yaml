@@ -1,0 +1,49 @@
+transport: "local"  # local ou sftp
+
+server:
+  host: "192.168.0.100"
+  port: 22
+  username: "integracao"
+  authentication:
+    type: "password"
+    password: "${SISNEO_SFTP_PASSWORD}"
+  remote_root: "/APAE"
+  known_hosts: ""
+  missing_host_key_policy: "reject"  # reject ou warning
+
+local_destination_root: "runtime/remote/APAE"
+
+monitor:
+  scan_interval_seconds: 10
+  stability_seconds: 30
+
+retry:
+  maximum_attempts: 5
+  interval_seconds: 60
+
+database:
+  path: "data/integrador.db"
+
+logging:
+  file: "logs/integrador.log"
+  level: "INFO"
+
+exams:
+  TSH:
+    source: "runtime/source/TSH"
+    destination: "TSH/RETORNO"
+  T4:
+    source: "runtime/source/T4"
+    destination: "T4/RETORNO"
+  PKU:
+    source: "runtime/source/PKU"
+    destination: "PKU/RETORNO"
+  17OH:
+    source: "runtime/source/17OH"
+    destination: "17OH/RETORNO"
+  IRT:
+    source: "runtime/source/IRT"
+    destination: "IRT/RETORNO"
+  TOXO:
+    source: "runtime/source/TOXO"
+    destination: "TOXO/RETORNO"
